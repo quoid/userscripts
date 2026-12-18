@@ -4,6 +4,12 @@ name: Userscripts deployment
 on:
   release:
     types: [published] # https://docs.github.com/en/actions/using-workflows/events-that-trigger-workflows#release
+  workflow_dispatch:
+    inputs:
+      semver:
+        description: Enter the semver like "v1.0.0-beta.1"
+        required: true
+        type: string
 jobs:
   Deployment:
     strategy:
@@ -20,6 +26,8 @@ jobs:
           node-version: latest
       - id: semver # Parse semver from github ref
         uses: userscriptsup/actions/semver-parser@main
+        with:
+          input: ${{ inputs.semver }}
       - name: Verify release type
         run: |
           if ${{ github.event.release.prerelease }}; then
