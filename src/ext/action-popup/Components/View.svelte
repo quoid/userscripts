@@ -45,6 +45,7 @@
 		left: 0;
 		width: 100%;
 		height: 100%;
+		min-height: 11rem;
 		z-index: 3;
 	}
 
